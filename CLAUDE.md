@@ -33,6 +33,16 @@ Installed skills come from five sources (recorded in `skills-lock.json`):
 - `vercel-labs/skills` — `find-skills`
 - `ComposioHQ/awesome-claude-skills` — `file-organizer`
 
+## Working with skills (required workflow)
+
+Before starting any substantive task, check whether an installed skill covers it and use that skill:
+
+1. **Match the task against installed skills first.** Browse `.agents/skills/` (or the loaded skill list) for a relevant skill — e.g. design work → `frontend-design`, `heroui-react`, `heroui-native`, `theme-factory`, `ui-design-system`; reviews → `code-reviewer`, `pr-review-expert`; business/strategy → the advisor skills. Read the skill's `SKILL.md` and follow its instructions rather than working from scratch.
+2. **If no installed skill fits, search the ecosystem** using the `find-skills` skill (`.agents/skills/find-skills/SKILL.md`): run `npx skills find <keywords>`, prefer well-known sources (`anthropics`, `vercel-labs`) and high install counts, then install with `npx skills add <owner>/<repo> --skill <name>` and use it.
+3. **Only proceed without a skill** when neither step yields a relevant match.
+
+After installing new skills, commit `.agents/skills/` together with `skills-lock.json`.
+
 ## Conventions
 
 - Do not hand-edit files under `.agents/skills/` — they are vendored copies whose hashes are tracked in `skills-lock.json`. To change a skill, reinstall or update it via the `skills` CLI so the lockfile stays consistent.
